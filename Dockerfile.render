@@ -1,0 +1,16 @@
+FROM php:8.2-fpm-alpine
+
+RUN apk add --no-cache nginx \
+    && docker-php-ext-install pdo pdo_mysql
+
+COPY ./api /var/www/html
+RUN chown -R www-data:www-data /var/www/html
+
+COPY ./nginx.render.conf /etc/nginx/templates/default.conf.template
+COPY ./start.sh /start.sh
+RUN chmod +x /start.sh
+
+ENV PORT=10000
+EXPOSE 10000
+
+CMD ["/start.sh"]

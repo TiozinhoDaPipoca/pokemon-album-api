@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum Kanto — Coleção 151</title>
+<style>
+  :root {
+    --pergaminho: #F3ECDC;
+    --pergaminho-escuro: #E8DEC6;
+    --tinta: #1B1B2F;
+    --tinta-suave: #4A4A63;
+    --pokebola: #DC0A2D;
+    --pokebola-escuro: #A50820;
+    --dourado: #C8932A;
+    --verde-ok: #2D8A4E;
+    --borda: #D8CBA3;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--pergaminho);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(220,10,45,0.04) 0%, transparent 45%),
+      radial-gradient(circle at 80% 90%, rgba(200,147,42,0.05) 0%, transparent 45%);
+    font-family: 'Georgia', 'Cambria', serif;
+    color: var(--tinta);
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 2.5rem 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 3px double var(--borda);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.25em;
+    font-size: 0.75rem;
+    color: var(--pokebola-escuro);
+    text-transform: uppercase;
+    margin: 0 0 0.6rem;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .subtitulo {
+    color: var(--tinta-suave);
+    font-size: 1rem;
+    margin: 0 0 1.4rem;
+    font-style: italic;
+  }
+
+  .progresso {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    background: var(--tinta);
+    color: var(--pergaminho);
+    padding: 0.55rem 1.3rem;
+    border-radius: 999px;
+  }
+
+  .progresso strong {
+    color: #FFD24C;
+    font-size: 1.05rem;
+  }
+
+  .barra {
+    width: 140px;
+    height: 6px;
+    background: rgba(243,236,220,0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .barra-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--dourado), #FFD24C);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .filtros {
+    max-width: 900px;
+    margin: 1.6rem auto 0;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .filtro-btn {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    padding: 0.45rem 1rem;
+    border: 1.5px solid var(--tinta);
+    background: transparent;
+    color: var(--tinta);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filtro-btn:hover { background: rgba(27,27,47,0.06); }
+  .filtro-btn.ativo {
+    background: var(--tinta);
+    color: var(--pergaminho);
+  }
+
+  main {
+    max-width: 1280px;
+    margin: 2.2rem auto 4rem;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.3rem;
+  }
+
+  .ficha {
+    background: #FFFDF7;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1rem 1rem 0.9rem;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(27,27,47,0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ficha:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(27,27,47,0.12);
+  }
+
+  .ficha.ausente {
+    background: #ECE7D8;
+  }
+  .ficha.ausente .imagem-wrap img {
+    filter: grayscale(1) brightness(0.92) contrast(0.9);
+    opacity: 0.55;
+  }
+  .ficha.ausente .nome { color: var(--tinta-suave); }
+
+  .catalogo-num {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.8rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.72rem;
+    color: var(--tinta-suave);
+    letter-spacing: 0.03em;
+  }
+
+  .selo-repetida {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.75rem;
+    background: var(--dourado);
+    color: #2A1B00;
+    font-family: 'Courier New', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .imagem-wrap {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.4rem 0 0.5rem;
+    position: relative;
+  }
+  .imagem-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .imagem-wrap .placeholder {
+    font-family: 'Courier New', monospace;
+    font-size: 1.8rem;
+    color: var(--borda);
+    font-weight: 700;
+  }
+
+  .nome {
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 0.2rem;
+  }
+
+  .tipo {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--tinta-suave);
+    font-style: italic;
+    margin: 0 0 0.15rem;
+  }
+
+  .hp {
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 0.72rem;
+    color: var(--pokebola-escuro);
+    margin: 0 0 0.7rem;
+  }
+
+  .controle-qtd {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-top: 1px dashed var(--borda);
+    padding-top: 0.65rem;
+  }
+
+  .qtd-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--tinta);
+    background: var(--pergaminho);
+    color: var(--tinta);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+  .qtd-btn:hover { background: var(--pokebola); border-color: var(--pokebola); color: #fff; }
+  .qtd-btn:active { transform: scale(0.92); }
+  .qtd-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .qtd-valor {
+    width: 34px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .status-save {
+    position: fixed;
+    bottom: 1.4rem;
+    right: 1.6rem;
+    background: var(--tinta);
+    color: var(--pergaminho);
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+  .status-save.show { opacity: 1; transform: translateY(0); }
+  .status-save.erro { background: var(--pokebola-escuro); }
+
+  .carregando, .vazio {
+    text-align: center;
+    padding: 3rem;
+    color: var(--tinta-suave);
+    font-style: italic;
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 1.9rem; }
+    main { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Pokédex Regional · Kanto</p>
+  <h1>Álbum de Coleção — 151</h1>
+  <p class="subtitulo">Marque o que você já capturou. Tudo salva automaticamente.</p>
+  <div class="progresso">
+    <span><strong id="contagem-obtidas">0</strong> / 151 obtidas</span>
+    <div class="barra"><div class="barra-fill" id="barra-fill"></div></div>
+  </div>
+</header>
+
+<div class="filtros">
+  <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+  <button class="filtro-btn" data-filtro="obtidos">Que eu tenho</button>
+  <button class="filtro-btn" data-filtro="faltando">Faltando</button>
+  <button class="filtro-btn" data-filtro="repetidos">Repetidos</button>
+</div>
+
+<main id="grid">
+  <p class="carregando">Carregando álbum...</p>
+</main>
+
+<div class="status-save" id="status-save">Salvo</div>
+
+<script>
+const API_URL = 'index.php';
+let cartas = [];
+let filtroAtual = 'todos';
+
+async function carregarAlbum() {
+  try {
+    const resp = await fetch(API_URL);
+    if (!resp.ok) throw new Error('Falha ao carregar');
+    cartas = await resp.json();
+    renderizar();
+  } catch (err) {
+    document.getElementById('grid').innerHTML =
+      '<p class="vazio">Não foi possível carregar o álbum. Verifique se a API está rodando.</p>';
+  }
+}
+
+function atualizarProgresso() {
+  const obtidas = cartas.filter(c => c.quantidade > 0).length;
+  document.getElementById('contagem-obtidas').textContent = obtidas;
+  document.getElementById('barra-fill').style.width = (obtidas / 151 * 100).toFixed(1) + '%';
+}
+
+function aplicarFiltro(lista) {
+  if (filtroAtual === 'obtidos') return lista.filter(c => c.quantidade > 0);
+  if (filtroAtual === 'faltando') return lista.filter(c => c.quantidade === 0);
+  if (filtroAtual === 'repetidos') return lista.filter(c => c.quantidade > 1);
+  return lista;
+}
+
+function renderizar() {
+  atualizarProgresso();
+  const grid = document.getElementById('grid');
+  const lista = aplicarFiltro(cartas);
+
+  if (lista.length === 0) {
+    grid.innerHTML = '<p class="vazio">Nenhuma carta nessa categoria ainda.</p>';
+    return;
+  }
+
+  grid.innerHTML = lista.map(c => `
+    <div class="ficha ${c.quantidade === 0 ? 'ausente' : ''}" data-id="${c.id}">
+      <span class="catalogo-num">Nº ${String(c.numero_pokedex).padStart(3, '0')}/151</span>
+      ${c.quantidade > 1 ? `<span class="selo-repetida">×${c.quantidade}</span>` : ''}
+      <div class="imagem-wrap">
+        <img src="${c.imagem_url}" alt="${c.nome}" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <span class="placeholder" style="display:none">?</span>
+      </div>
+      <p class="nome">${c.nome}</p>
+      <p class="tipo">${c.tipo}</p>
+      <p class="hp">HP ${c.hp}</p>
+      <div class="controle-qtd">
+        <button class="qtd-btn" onclick="alterarQuantidade(${c.id}, -1)" ${c.quantidade <= 0 ? 'disabled' : ''}>−</button>
+        <span class="qtd-valor">${c.quantidade}</span>
+        <button class="qtd-btn" onclick="alterarQuantidade(${c.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function alterarQuantidade(id, delta) {
+  const carta = cartas.find(c => c.id === id);
+  if (!carta) return;
+
+  const novaQuantidade = Math.max(0, carta.quantidade + delta);
+  carta.quantidade = novaQuantidade; // atualiza local primeiro (resposta visual instantanea)
+  renderizar();
+
+  try {
+    const resp = await fetch(`${API_URL}?id=${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ quantidade: novaQuantidade })
+    });
+    if (!resp.ok) throw new Error('Falha ao salvar');
+    mostrarStatus('Salvo', false);
+  } catch (err) {
+    mostrarStatus('Erro ao salvar — tente novamente', true);
+  }
+}
+
+let statusTimeout;
+function mostrarStatus(texto, isErro) {
+  const el = document.getElementById('status-save');
+  el.textContent = texto;
+  el.classList.toggle('erro', isErro);
+  el.classList.add('show');
+  clearTimeout(statusTimeout);
+  statusTimeout = setTimeout(() => el.classList.remove('show'), 1600);
+}
+
+document.querySelectorAll('.filtro-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('ativo'));
+    btn.classList.add('ativo');
+    filtroAtual = btn.dataset.filtro;
+    renderizar();
+  });
+});
+
+carregarAlbum();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: pokemon-db
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass123
+      MARIADB_DATABASE: pokemon_album
+      MARIADB_USER: pokemon_user
+      MARIADB_PASSWORD: pokemon123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: pokemon-api
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: pokemon_album
+      DB_USER: pokemon_user
+      DB_PASS: pokemon123
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  webserver:
+    image: nginx:alpine
+    container_name: pokemon-webserver
+    ports:
+      - "8080:80"
+    volumes:
+      - ./api:/var/www/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - api
+
+volumes:
+  mariadb-data:

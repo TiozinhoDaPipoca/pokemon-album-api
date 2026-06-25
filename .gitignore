@@ -1,0 +1,15 @@
+# Arquivos com credenciais - NUNCA fazer commit
+docker-compose.aiven.yml
+database/ca.pem
+
+# Volumes Docker locais
+*.local
+
+# Logs
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
