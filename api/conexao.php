@@ -9,8 +9,6 @@ function getConexao() {
     $sslCa = getenv('DB_SSL_CA') ?: '';
     $sslCaContent = getenv('DB_SSL_CA_CONTENT') ?: '';
 
-    // Se o conteudo do certificado veio via env var (caso do Render),
-    // grava num arquivo temporario e usa esse caminho.
     if ($sslCaContent && !$sslCa) {
         $sslCa = '/tmp/aiven-ca.pem';
         if (!file_exists($sslCa)) {

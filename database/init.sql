@@ -1,6 +1,3 @@
--- Album de Cartas Pokemon - Geracao 1 (Kanto) - 151 Pokemon
--- Versao MariaDB/MySQL
-
 DROP TABLE IF EXISTS cartas;
 
 CREATE TABLE cartas (
